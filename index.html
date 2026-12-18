@@ -86,7 +86,7 @@ function renderMov(m){
     const short=o[3]<0;
     h+='<tr><td><b>'+esc(o[1])+'</b></td><td style="text-align:left">'+esc(o[2])+'</td><td class="hide">'+esc(o[0])+'</td>'
       +'<td><span class="pill '+(short?'S':'L')+'">'+(short?'Corto':'Largo')+'</span> '+Math.abs(o[3])+'</td>'
-      +'<td>'+fmt(o[4])+'</td><td class="'+cls(o[5])+'">'+fmt(o[5])+'</td><td>'+o[7]+'</td></tr>';
+      +'<td>'+fmt(o[4])+'</td><td class="'+cls(o[5])+'">'+fmt(o[5])+'</td><td class="hide">'+o[7]+'</td></tr>';
   }
   h+='</table></div><h2>Movimientos recientes</h2><div class="row"><label>Ticker <select id="f-ticker"><option value="">Todos</option>'
     +m.tickers.map(t=>'<option>'+esc(t)+'</option>').join('')+'</select></label>'
