@@ -5,59 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trading — Juan Carbonell</title>
 <style>
-  :root{--bg:#f6f4ef;--card:#fff;--ink:#1c1a17;--mut:#7a746a;--line:#e5e0d5;--pos:#1a7f4b;--neg:#c0392b;--acc:#1c1a17}
-  *{box-sizing:border-box}
-  body{margin:0;overflow-x:hidden;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-  header{position:sticky;top:0;background:var(--bg);padding:14px 16px 0;z-index:5}
-  h1{font-size:20px;margin:0 0 2px}
-  .sub{color:var(--mut);font-size:13px;margin-bottom:12px}
-  nav{display:flex;gap:8px}
-  nav button{flex:1;padding:12px;font-size:16px;font-weight:600;border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;background:#ece8de;color:var(--mut);cursor:pointer}
-  nav button.on{background:var(--card);color:var(--ink)}
-  main{background:var(--card);border-top:1px solid var(--line);padding:16px;min-height:70vh}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
-  .c{border:1px solid var(--line);border-radius:12px;padding:12px}
-  .c .k{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-  .c .v{font-size:20px;font-weight:700;margin-top:4px}
-  .c .s{color:var(--mut);font-size:12px}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  td,th{white-space:nowrap}
-  th{text-align:right;color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;padding:8px 6px;border-bottom:2px solid var(--line)}
-  th:first-child,td:first-child{text-align:left}
-  td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
-  .pos{color:var(--pos)} .neg{color:var(--neg)}
-  .bar{height:8px;border-radius:4px;background:#eee7d8;min-width:60px}
-  .bar i{display:block;height:100%;border-radius:4px;background:var(--pos)}
-  .bar i.neg{background:var(--neg)}
-  h2{font-size:16px;margin:22px 0 8px}
-  select{padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px}
-  .row{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-  .pill{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:700}
-  .pill.L{background:#e2f2e7;color:var(--pos)} .pill.S{background:#fbe7e4;color:var(--neg)}
-  footer{color:var(--mut);font-size:12px;padding:14px 16px}
-  @media(max-width:640px){.hide{display:none!important} .scroll{overflow-x:hidden} table{table-layout:fixed} td,th{padding:6px 1px;font-size:10.5px;white-space:normal;overflow-wrap:anywhere} th{font-size:9.5px} main{padding:12px 4px} header{padding:12px 4px 0} .pill{padding:0 3px;font-size:9.5px} .c .v{font-size:16px}}
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1c1a17;--mut:#7a746a;--line:#e5e0d5;--pos:#1a7f4b;--neg:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;background:var(--bg);padding:14px 12px 0;z-index:5}
+h1{font-size:20px;margin:0 0 2px}.sub{color:var(--mut);font-size:13px;margin-bottom:12px}
+nav{display:flex;gap:8px}
+nav button{flex:1;padding:12px;font-size:16px;font-weight:600;border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;background:#ece8de;color:var(--mut);cursor:pointer}
+nav button.on{background:var(--card);color:var(--ink)}
+main{background:var(--card);border-top:1px solid var(--line);padding:14px 10px;min-height:70vh}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}
+.c{border:1px solid var(--line);border-radius:12px;padding:10px}
+.c .k{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.c .v{font-size:18px;font-weight:700;margin-top:4px}.c .s{color:var(--mut);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:right;color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;padding:7px 4px;border-bottom:2px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+h2{font-size:16px;margin:20px 0 8px}
+select,input{padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px;max-width:100%}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.pill{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:700}
+.pill.L{background:#e2f2e7;color:var(--pos)}.pill.S{background:#fbe7e4;color:var(--neg)}
+.subtabs{display:flex;gap:8px;margin:14px 0}
+.subtabs button{flex:1;padding:10px;font-weight:600;border:1px solid var(--line);border-radius:10px;background:#ece8de;color:var(--mut);cursor:pointer}
+.subtabs button.on{background:var(--ink);color:#fff}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.move{border-top:1px solid var(--line);padding:7px 0;font-size:13px}
+.move .top{display:flex;justify-content:space-between;gap:8px}
+.mut{color:var(--mut);font-size:12px}
+.more{width:100%;padding:12px;font-weight:600;border:1px solid var(--line);border-radius:10px;background:#ece8de;cursor:pointer}
+footer{color:var(--mut);font-size:12px;padding:14px 12px}
+.note{color:var(--mut);font-size:12px;margin-top:12px}
 </style>
 </head>
 <body>
 <header>
-  <h1>Trading</h1>
-  <div class="sub" id="fecha">Cargando…</div>
-  <nav>
-    <button id="tab-ranking" class="on" onclick="show('ranking')">Ranking</button>
-    <button id="tab-movimientos" onclick="show('movimientos')">Movimientos</button>
-  </nav>
+<h1>Trading</h1>
+<div class="sub" id="fecha">Cargando…</div>
+<nav>
+<button id="tab-ranking" class="on" onclick="show('ranking')">Ranking</button>
+<button id="tab-movimientos" onclick="show('movimientos')">Movimientos</button>
+</nav>
 </header>
 <main>
-  <section id="ranking"></section>
-  <section id="movimientos" hidden></section>
+<section id="ranking"></section>
+<section id="movimientos" hidden></section>
 </main>
-<footer>Schwab 131 + Interactive Brokers · P&amp;L realizado neto de comisiones · Actualización automática diaria</footer>
+<footer>IB + Schwab 131 · P&amp;L realizado neto de comisiones · Actualización automática diaria</footer>
 <script>
 const fmt=n=>(n<0?'−':'')+Math.abs(n).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' $';
 const cls=n=>n>=0?'pos':'neg';
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let DATA=null;
+const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const brokerRank=b=>b==='IB'?0:1;
+let DATA=null, rankMode='total', rankQ='', movView='mov', fTicker='', fBroker='', daysShown=14, pnlShown=14;
 function show(t){
   for(const x of['ranking','movimientos']){
     document.getElementById(x).hidden=x!==t;
@@ -66,47 +69,112 @@ function show(t){
   location.hash=t;
 }
 function renderRanking(r){
-  const max=Math.max(...r.rows.map(x=>Math.abs(x[1])));
+  const pct=n=>r.total?(100*n/r.total).toLocaleString('es-ES',{maximumFractionDigits:1})+' %':'—';
   let h='<div class="cards">'
     +'<div class="c"><div class="k">Total realizado</div><div class="v '+cls(r.total)+'">'+fmt(r.total)+'</div></div>'
-    +'<div class="c"><div class="k">Interactive Brokers</div><div class="v">'+fmt(r.ib)+'</div></div>'
-    +'<div class="c"><div class="k">Schwab 131</div><div class="v">'+fmt(r.schwab)+'</div></div></div>';
+    +'<div class="c"><div class="k">Interactive Brokers</div><div class="v">'+fmt(r.ib)+'</div><div class="s">'+pct(r.ib)+' del total</div></div>'
+    +'<div class="c"><div class="k">Schwab 131</div><div class="v">'+fmt(r.schwab)+'</div><div class="s">'+pct(r.schwab)+' del total</div></div></div>';
   h+='<div class="cards">'+r.trailing.map(t=>
     '<div class="c"><div class="k">Últimos '+t[0]+'</div><div class="v '+cls(t[1])+'">'+fmt(t[1])+'</div><div class="s">'+fmt(t[1]/t[2])+'/día</div></div>').join('')+'</div>';
-  h+='<div class="scroll"><table><tr><th>Ticker</th><th class="hide"></th><th>Total</th><th>IB</th><th>Schwab</th></tr>';
-  for(const x of r.rows){
-    h+='<tr><td><b>'+esc(x[0])+'</b></td><td class="hide"><div class="bar"><i class="'+(x[1]<0?'neg':'')+'" style="width:'+Math.round(Math.abs(x[1])/max*100)+'%"></i></div></td>'
-      +'<td class="'+cls(x[1])+'"><b>'+fmt(x[1])+'</b></td><td>'+fmt(x[3])+'</td><td>'+fmt(x[2])+'</td></tr>';
+  h+='<div class="row"><label>Cuenta <select id="rank-mode">'
+    +'<option value="total">Combinado</option><option value="ib">IB</option><option value="schwab">Schwab</option></select></label>'
+    +'<input id="rank-q" type="search" placeholder="Buscar ticker" value="'+esc(rankQ)+'"></div><div id="rank-table"></div>'
+    +'<p class="note">Beneficio realizado neto de comisiones, Schwab 131 + IB, solo desde 2024. La prima de cada opción realiza al cerrarse; las acciones, al venderse.</p>';
+  document.getElementById('ranking').innerHTML=h;
+  const draw=()=>{
+    const idx=rankMode==='ib'?3:rankMode==='schwab'?2:1;
+    const rows=r.rows.filter(x=>!rankQ||x[0].includes(rankQ.toUpperCase()))
+      .slice().sort((a,b)=>b[idx]-a[idx]);
+    let t='<table><tr><th>Puesto</th><th>Ticker</th><th>Combinado</th><th>Peso</th><th>IB</th><th>Schwab</th></tr>';
+    rows.forEach((x,i)=>{
+      t+='<tr><td>'+(i+1)+'</td><td><b>'+esc(x[0])+'</b></td>'
+        +'<td class="'+cls(x[1])+'"><b>'+fmt(x[1])+'</b></td><td>'+pct(x[1])+'</td>'
+        +'<td>'+fmt(x[3])+'</td><td>'+fmt(x[2])+'</td></tr>';
+    });
+    document.getElementById('rank-table').innerHTML=t+'</table>';
+  };
+  document.getElementById('rank-mode').value=rankMode;
+  document.getElementById('rank-mode').onchange=e=>{rankMode=e.target.value;draw();};
+  document.getElementById('rank-q').oninput=e=>{rankQ=e.target.value;draw();};
+  draw();
+}
+function moveHtml(x,idx,m){
+  let h='<div class="move"><div class="top"><span><b>'+esc(x[4])+'</b> · '+esc(x[2])+'</span>'
+    +'<span class="'+cls(x[8])+'">'+fmt(x[8])+'</span></div>'
+    +'<div class="mut">'+esc(x[5])+' · '+esc(x[1])+' · '+(x[3]==='opt'?'Opción':x[3]==='stk'?'Acciones':esc(x[3]))
+    +' · Cant. '+x[6]+' · Precio '+fmt(x[7])+'</div>';
+  if(x[11]!=null)h+='<div>Realizado <b class="'+cls(x[11])+'">'+fmt(x[11])+'</b>'
+    +(x[9]!=null?' <span class="mut">· '+x[9]+' días, desde '+esc(x[10]||'')+'</span>':'')+'</div>';
+  const hist=m.pos_trades[String(idx)];
+  if(hist&&hist.length){
+    const ordered=[...hist].sort((a,b)=>brokerRank(a[1])-brokerRank(b[1]));
+    h+='<details><summary>Ver historial ('+hist.length+')</summary>'
+      +ordered.map(t=>'<div class="move"><div class="top"><span>'+esc(t[0])+' · '+esc(t[2])+'</span>'
+        +'<span class="'+cls(t[4])+'">'+fmt(t[4])+'</span></div>'
+        +'<div class="mut">'+esc(t[1])+' · Cant. '+t[3]+'</div></div>').join('')+'</details>';
   }
-  document.getElementById('ranking').innerHTML=h+'</table></div>';
+  return h+'</div>';
 }
 function renderMov(m){
-  let h='<h2 style="margin-top:0">Posiciones abiertas</h2><div class="scroll"><table><tr><th>Ticker</th><th>Instrumento</th><th class="hide">Bróker</th><th>Posición</th><th>Precio</th><th>Total</th><th class="hide">Días</th></tr>';
-  for(const o of [...m.open].sort((a,b)=>(a[0]==='IB'?0:1)-(b[0]==='IB'?0:1))){
-    const short=o[3]<0;
-    h+='<tr><td><b>'+esc(o[1])+'</b></td><td style="text-align:left">'+esc(o[2].replace(' · ',' ').replace(/-\d{2}$/,''))+'</td><td class="hide">'+esc(o[0])+'</td>'
-      +'<td><span class="pill '+(short?'S':'L')+'">'+(short?'Corto':'Largo')+'</span> '+Math.abs(o[3])+'</td>'
-      +'<td>'+fmt(o[4])+'</td><td class="'+cls(o[5])+'">'+fmt(o[5])+'</td><td class="hide">'+o[7]+'</td></tr>';
-  }
-  h+='</table></div><h2>Movimientos</h2><div class="row"><label>Ticker <select id="f-ticker"><option value="">Todos</option>'
-    +m.tickers.map(t=>'<option>'+esc(t)+'</option>').join('')+'</select></label>'
-    +'<label>Bróker <select id="f-broker"><option value="">Todos</option><option>Schwab 131</option><option>IB</option></select></label></div>'
-    +'<div id="moves"></div>';
+  let h='<div class="sub">Datos al '+esc(DATA.as_of)+' · solo desde 2024 · '+m.n_moves.toLocaleString('es-ES')+' movimientos</div>';
+  h+='<div class="row"><label>Bróker <select id="f-broker"><option value="">Todos</option><option>IB</option><option>Schwab 131</option></select></label>'
+    +'<label>Ticker <select id="f-ticker"><option value="">Todos</option>'
+    +m.tickers.map(t=>'<option>'+esc(t)+'</option>').join('')+'</select></label></div>';
+  h+='<div class="subtabs"><button id="sub-mov" class="'+(movView==='mov'?'on':'')+'">Movimientos</button>'
+    +'<button id="sub-pnl" class="'+(movView==='pnl'?'on':'')+'">Beneficio por día</button></div><div id="mov-body"></div>';
   document.getElementById('movimientos').innerHTML=h;
-  const draw=()=>{
-    const ft=document.getElementById('f-ticker').value, fb=document.getElementById('f-broker').value;
-    const rows=m.moves.filter(x=>(!ft||x[4]===ft)&&(!fb||x[1]===fb)).slice().reverse();
-    let t='<div class="scroll"><table><tr><th>Fecha</th><th>Ticker</th><th>Tipo</th><th class="hide">Instrumento</th><th class="hide">Cant.</th><th>Importe</th><th>Realizado</th></tr>';
-    for(const x of rows){
-      t+='<tr><td>'+esc(x[0])+'</td><td><b>'+esc(x[4])+'</b></td><td style="text-align:left">'+esc(x[2])+'</td>'
-        +'<td class="hide" style="text-align:left">'+esc(x[5])+'</td><td class="hide">'+x[6]+'</td>'
-        +'<td class="'+cls(x[8])+'">'+fmt(x[8])+'</td>'
-        +'<td class="'+(x[11]==null?'':cls(x[11]))+'">'+(x[11]==null?'—':fmt(x[11]))+'</td></tr>';
+  document.getElementById('f-broker').value=fBroker;
+  document.getElementById('f-ticker').value=fTicker;
+  document.getElementById('f-broker').onchange=e=>{fBroker=e.target.value;daysShown=14;pnlShown=14;draw();};
+  document.getElementById('f-ticker').onchange=e=>{fTicker=e.target.value;daysShown=14;pnlShown=14;draw();};
+  document.getElementById('sub-mov').onclick=()=>{movView='mov';renderMov(m);};
+  document.getElementById('sub-pnl').onclick=()=>{movView='pnl';renderMov(m);};
+  const match=x=>(!fTicker||x[4]===fTicker)&&(!fBroker||x[1]===fBroker);
+  function draw(){
+    let b='';
+    if(movView==='mov'){
+      const open=m.open.filter(o=>(!fTicker||o[1]===fTicker)&&(!fBroker||o[0]===fBroker))
+        .slice().sort((a,c)=>brokerRank(a[0])-brokerRank(c[0])||String(c[6]).localeCompare(String(a[6]))||a[1].localeCompare(c[1]));
+      b+='<h2 style="margin-top:0">Posiciones abiertas ('+open.length+')</h2>';
+      for(const o of open){
+        const short=o[3]<0, mult=o[2]==='Acciones'?1:100;
+        const even=Math.abs(o[5])/(Math.abs(o[3])*mult);
+        b+='<div class="move"><div class="top"><span><b>'+esc(o[1])+'</b> · '+esc(o[2])+'</span>'
+          +'<span class="'+cls(o[5])+'">'+fmt(o[5])+'</span></div>'
+          +'<div class="mut">'+esc(o[0])+' · <span class="pill '+(short?'S':'L')+'">'+(short?'Corto':'Largo')+'</span> '+Math.abs(o[3])
+          +' · Precio '+fmt(o[4])+' · Even '+fmt(even)+' · Desde '+esc(o[6])+' · '+o[7]+' días</div></div>';
+      }
+      const byDay={};
+      m.moves.forEach((x,i)=>{if(match(x)){(byDay[x[0]]=byDay[x[0]]||[]).push([x,i]);}});
+      const days=Object.keys(byDay).sort().reverse();
+      b+='<h2>Movimientos por día ('+days.length+' días)</h2>';
+      for(const d of days.slice(0,daysShown)){
+        const rows=byDay[d].slice().sort((a,c)=>brokerRank(a[0][1])-brokerRank(c[0][1]));
+        const pnl=rows.reduce((s,r)=>s+(r[0][11]||0),0);
+        b+='<details><summary><span>'+esc(d)+' · '+rows.length+' mov.</span><span class="'+cls(pnl)+'">'+fmt(pnl)+'</span></summary>'
+          +rows.map(r=>moveHtml(r[0],r[1],m)).join('')+'</details>';
+      }
+      if(days.length>daysShown)b+='<button class="more" id="more-days">Ver 14 días más ('+(days.length-daysShown)+' restantes)</button>';
+    }else{
+      const closesByDay={};
+      m.moves.forEach((x,i)=>{if(x[11]!=null&&match(x)){(closesByDay[x[0]]=closesByDay[x[0]]||[]).push([x,i]);}});
+      const days=Object.keys(closesByDay).sort().reverse();
+      b+='<h2 style="margin-top:0">Beneficio por día ('+days.length+' días con cierre)</h2>';
+      for(const d of days.slice(0,pnlShown)){
+        const rows=closesByDay[d].slice().sort((a,c)=>brokerRank(a[0][1])-brokerRank(c[0][1]));
+        const pnl=rows.reduce((s,r)=>s+r[0][11],0);
+        const byTicker={};
+        rows.forEach(r=>{byTicker[r[0][4]]=(byTicker[r[0][4]]||0)+r[0][11];});
+        b+='<details><summary><span>'+esc(d)+'</span><span class="'+cls(pnl)+'">'+fmt(pnl)+'</span></summary>'
+          +Object.entries(byTicker).map(([t,v])=>'<div class="move"><div class="top"><b>'+esc(t)+'</b><span class="'+cls(v)+'">'+fmt(v)+'</span></div></div>').join('')
+          +rows.map(r=>moveHtml(r[0],r[1],m)).join('')+'</details>';
+      }
+      if(days.length>pnlShown)b+='<button class="more" id="more-pnl">Ver 14 días más ('+(days.length-pnlShown)+' restantes)</button>';
     }
-    document.getElementById('moves').innerHTML=t+'</table></div>';
-  };
-  document.getElementById('f-ticker').onchange=draw;
-  document.getElementById('f-broker').onchange=draw;
+    document.getElementById('mov-body').innerHTML=b;
+    const md=document.getElementById('more-days');if(md)md.onclick=()=>{daysShown+=14;draw();};
+    const mp=document.getElementById('more-pnl');if(mp)mp.onclick=()=>{pnlShown+=14;draw();};
+  }
   draw();
 }
 fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
