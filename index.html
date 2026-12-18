@@ -69,14 +69,14 @@ function renderRanking(r){
   const max=Math.max(...r.rows.map(x=>Math.abs(x[1])));
   let h='<div class="cards">'
     +'<div class="c"><div class="k">Total realizado</div><div class="v '+cls(r.total)+'">'+fmt(r.total)+'</div></div>'
-    +'<div class="c"><div class="k">Schwab 131</div><div class="v">'+fmt(r.schwab)+'</div></div>'
-    +'<div class="c"><div class="k">Interactive Brokers</div><div class="v">'+fmt(r.ib)+'</div></div></div>';
+    +'<div class="c"><div class="k">Interactive Brokers</div><div class="v">'+fmt(r.ib)+'</div></div>'
+    +'<div class="c"><div class="k">Schwab 131</div><div class="v">'+fmt(r.schwab)+'</div></div></div>';
   h+='<div class="cards">'+r.trailing.map(t=>
     '<div class="c"><div class="k">Últimos '+t[0]+'</div><div class="v '+cls(t[1])+'">'+fmt(t[1])+'</div><div class="s">'+fmt(t[1]/t[2])+'/día</div></div>').join('')+'</div>';
-  h+='<div class="scroll"><table><tr><th>Ticker</th><th class="hide"></th><th>Total</th><th>Schwab</th><th>IB</th></tr>';
+  h+='<div class="scroll"><table><tr><th>Ticker</th><th class="hide"></th><th>Total</th><th>IB</th><th>Schwab</th></tr>';
   for(const x of r.rows){
     h+='<tr><td><b>'+esc(x[0])+'</b></td><td class="hide"><div class="bar"><i class="'+(x[1]<0?'neg':'')+'" style="width:'+Math.round(Math.abs(x[1])/max*100)+'%"></i></div></td>'
-      +'<td class="'+cls(x[1])+'"><b>'+fmt(x[1])+'</b></td><td>'+fmt(x[2])+'</td><td>'+fmt(x[3])+'</td></tr>';
+      +'<td class="'+cls(x[1])+'"><b>'+fmt(x[1])+'</b></td><td>'+fmt(x[3])+'</td><td>'+fmt(x[2])+'</td></tr>';
   }
   document.getElementById('ranking').innerHTML=h+'</table></div>';
 }
@@ -88,14 +88,14 @@ function renderMov(m){
       +'<td><span class="pill '+(short?'S':'L')+'">'+(short?'Corto':'Largo')+'</span> '+Math.abs(o[3])+'</td>'
       +'<td>'+fmt(o[4])+'</td><td class="'+cls(o[5])+'">'+fmt(o[5])+'</td><td class="hide">'+o[7]+'</td></tr>';
   }
-  h+='</table></div><h2>Movimientos recientes</h2><div class="row"><label>Ticker <select id="f-ticker"><option value="">Todos</option>'
+  h+='</table></div><h2>Movimientos</h2><div class="row"><label>Ticker <select id="f-ticker"><option value="">Todos</option>'
     +m.tickers.map(t=>'<option>'+esc(t)+'</option>').join('')+'</select></label>'
     +'<label>Bróker <select id="f-broker"><option value="">Todos</option><option>Schwab 131</option><option>IB</option></select></label></div>'
     +'<div id="moves"></div>';
   document.getElementById('movimientos').innerHTML=h;
   const draw=()=>{
     const ft=document.getElementById('f-ticker').value, fb=document.getElementById('f-broker').value;
-    const rows=m.moves.filter(x=>(!ft||x[4]===ft)&&(!fb||x[1]===fb)).slice(-300).reverse();
+    const rows=m.moves.filter(x=>(!ft||x[4]===ft)&&(!fb||x[1]===fb)).slice().reverse();
     let t='<div class="scroll"><table><tr><th>Fecha</th><th>Ticker</th><th>Tipo</th><th class="hide">Instrumento</th><th class="hide">Cant.</th><th>Importe</th><th>Realizado</th></tr>';
     for(const x of rows){
       t+='<tr><td>'+esc(x[0])+'</td><td><b>'+esc(x[4])+'</b></td><td style="text-align:left">'+esc(x[2])+'</td>'
