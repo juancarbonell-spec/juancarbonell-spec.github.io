@@ -82,7 +82,7 @@ function renderRanking(r){
 }
 function renderMov(m){
   let h='<h2 style="margin-top:0">Posiciones abiertas</h2><div class="scroll"><table><tr><th>Ticker</th><th>Instrumento</th><th class="hide">Bróker</th><th>Posición</th><th>Precio</th><th>Total</th><th class="hide">Días</th></tr>';
-  for(const o of m.open){
+  for(const o of [...m.open].sort((a,b)=>(a[0]==='IB'?0:1)-(b[0]==='IB'?0:1))){
     const short=o[3]<0;
     h+='<tr><td><b>'+esc(o[1])+'</b></td><td style="text-align:left">'+esc(o[2].replace(' · ',' ').replace(/-\d{2}$/,''))+'</td><td class="hide">'+esc(o[0])+'</td>'
       +'<td><span class="pill '+(short?'S':'L')+'">'+(short?'Corto':'Largo')+'</span> '+Math.abs(o[3])+'</td>'
