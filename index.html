@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading — Juan Carbonell</title>
+<style>
+  :root{--bg:#f6f4ef;--card:#fff;--ink:#1c1a17;--mut:#7a746a;--line:#e5e0d5;--pos:#1a7f4b;--neg:#c0392b;--acc:#1c1a17}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;background:var(--bg);padding:14px 16px 0;z-index:5}
+  h1{font-size:20px;margin:0 0 2px}
+  .sub{color:var(--mut);font-size:13px;margin-bottom:12px}
+  nav{display:flex;gap:8px}
+  nav button{flex:1;padding:12px;font-size:16px;font-weight:600;border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;background:#ece8de;color:var(--mut);cursor:pointer}
+  nav button.on{background:var(--card);color:var(--ink)}
+  main{background:var(--card);border-top:1px solid var(--line);padding:16px;min-height:70vh}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+  .c{border:1px solid var(--line);border-radius:12px;padding:12px}
+  .c .k{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .c .v{font-size:20px;font-weight:700;margin-top:4px}
+  .c .s{color:var(--mut);font-size:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:right;color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;padding:8px 6px;border-bottom:2px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+  .pos{color:var(--pos)} .neg{color:var(--neg)}
+  .bar{height:8px;border-radius:4px;background:#eee7d8;min-width:60px}
+  .bar i{display:block;height:100%;border-radius:4px;background:var(--pos)}
+  .bar i.neg{background:var(--neg)}
+  h2{font-size:16px;margin:22px 0 8px}
+  select{padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px}
+  .row{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+  .pill{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:700}
+  .pill.L{background:#e2f2e7;color:var(--pos)} .pill.S{background:#fbe7e4;color:var(--neg)}
+  footer{color:var(--mut);font-size:12px;padding:14px 16px}
+  @media(max-width:640px){.hide{display:none} td,th{padding:7px 4px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Trading</h1>
+  <div class="sub" id="fecha">Cargando…</div>
+  <nav>
+    <button id="tab-ranking" class="on" onclick="show('ranking')">Ranking</button>
+    <button id="tab-movimientos" onclick="show('movimientos')">Movimientos</button>
+  </nav>
+</header>
+<main>
+  <section id="ranking"></section>
+  <section id="movimientos" hidden></section>
+</main>
+<footer>Schwab 131 + Interactive Brokers · P&amp;L realizado neto de comisiones · Actualización automática diaria</footer>
+<script>
+const fmt=n=>(n<0?'−':'')+Math.abs(n).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' $';
+const cls=n=>n>=0?'pos':'neg';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let DATA=null;
+function show(t){
+  for(const x of['ranking','movimientos']){
+    document.getElementById(x).hidden=x!==t;
+    document.getElementById('tab-'+x).classList.toggle('on',x===t);
+  }
+  location.hash=t;
+}
+function renderRanking(r){
+  const max=Math.max(...r.rows.map(x=>Math.abs(x[1])));
+  let h='<div class="cards">'
+    +'<div class="c"><div class="k">Total realizado</div><div class="v '+cls(r.total)+'">'+fmt(r.total)+'</div></div>'
+    +'<div class="c"><div class="k">Schwab 131</div><div class="v">'+fmt(r.schwab)+'</div></div>'
+    +'<div class="c"><div class="k">Interactive Brokers</div><div class="v">'+fmt(r.ib)+'</div></div></div>';
+  h+='<div class="cards">'+r.trailing.map(t=>
+    '<div class="c"><div class="k">Últimos '+t[0]+'</div><div class="v '+cls(t[1])+'">'+fmt(t[1])+'</div><div class="s">'+fmt(t[1]/t[2])+'/día</div></div>').join('')+'</div>';
+  h+='<table><tr><th>Ticker</th><th class="hide"></th><th>Total</th><th>Schwab</th><th>IB</th></tr>';
+  for(const x of r.rows){
+    h+='<tr><td><b>'+esc(x[0])+'</b></td><td class="hide"><div class="bar"><i class="'+(x[1]<0?'neg':'')+'" style="width:'+Math.round(Math.abs(x[1])/max*100)+'%"></i></div></td>'
+      +'<td class="'+cls(x[1])+'"><b>'+fmt(x[1])+'</b></td><td>'+fmt(x[2])+'</td><td>'+fmt(x[3])+'</td></tr>';
+  }
+  document.getElementById('ranking').innerHTML=h+'</table>';
+}
+function renderMov(m){
+  let h='<h2 style="margin-top:0">Posiciones abiertas</h2><table><tr><th>Ticker</th><th>Instrumento</th><th>Bróker</th><th>Posición</th><th>Precio</th><th>Total</th><th>Días</th></tr>';
+  for(const o of m.open){
+    const short=o[3]<0;
+    h+='<tr><td><b>'+esc(o[1])+'</b></td><td style="text-align:left">'+esc(o[2])+'</td><td>'+esc(o[0])+'</td>'
+      +'<td><span class="pill '+(short?'S':'L')+'">'+(short?'Corto':'Largo')+'</span> '+Math.abs(o[3])+'</td>'
+      +'<td>'+fmt(o[4])+'</td><td class="'+cls(o[5])+'">'+fmt(o[5])+'</td><td>'+o[7]+'</td></tr>';
+  }
+  h+='</table><h2>Movimientos recientes</h2><div class="row"><label>Ticker <select id="f-ticker"><option value="">Todos</option>'
+    +m.tickers.map(t=>'<option>'+esc(t)+'</option>').join('')+'</select></label>'
+    +'<label>Bróker <select id="f-broker"><option value="">Todos</option><option>Schwab 131</option><option>IB</option></select></label></div>'
+    +'<div id="moves"></div>';
+  document.getElementById('movimientos').innerHTML=h;
+  const draw=()=>{
+    const ft=document.getElementById('f-ticker').value, fb=document.getElementById('f-broker').value;
+    const rows=m.moves.filter(x=>(!ft||x[4]===ft)&&(!fb||x[1]===fb)).slice(-300).reverse();
+    let t='<table><tr><th>Fecha</th><th>Ticker</th><th>Tipo</th><th>Instrumento</th><th class="hide">Cant.</th><th>Importe</th><th>Realizado</th></tr>';
+    for(const x of rows){
+      t+='<tr><td>'+esc(x[0])+'</td><td><b>'+esc(x[4])+'</b></td><td style="text-align:left">'+esc(x[2])+'</td>'
+        +'<td style="text-align:left">'+esc(x[5])+'</td><td class="hide">'+x[6]+'</td>'
+        +'<td class="'+cls(x[8])+'">'+fmt(x[8])+'</td>'
+        +'<td class="'+(x[11]==null?'':cls(x[11]))+'">'+(x[11]==null?'—':fmt(x[11]))+'</td></tr>';
+    }
+    document.getElementById('moves').innerHTML=t+'</table>';
+  };
+  document.getElementById('f-ticker').onchange=draw;
+  document.getElementById('f-broker').onchange=draw;
+  draw();
+}
+fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  DATA=d;
+  document.getElementById('fecha').textContent='Datos al '+d.as_of+' · actualizado '+d.generated_at.replace('T',' ').slice(0,16);
+  renderRanking(d.ranking);
+  renderMov(d.movimientos);
+  if(location.hash==='#movimientos')show('movimientos');
+}).catch(e=>{document.getElementById('fecha').textContent='Error cargando datos: '+e;});
+</script>
+</body>
+</html>
