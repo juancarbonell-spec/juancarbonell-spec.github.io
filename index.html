@@ -128,7 +128,7 @@ function moveHtml(x,idx,m){
   return h+'</div>';
 }
 function renderMov(m){
-  let h='<div class="sub">Datos al '+esc(DATA.as_of)+' · solo desde 2024 · '+m.n_moves.toLocaleString('es-ES')+' movimientos</div>';
+  let h='<div class="sub">'+m.n_moves.toLocaleString('es-ES')+' movimientos</div>';
   h+='<div class="row"><label>Bróker <select id="f-broker"><option value="">Todos</option><option>IB</option><option>Schwab 131</option></select></label>'
     +'<label>Ticker <select id="f-ticker"><option value="">Todos</option>'
     +m.tickers.map(t=>'<option>'+esc(t)+'</option>').join('')+'</select></label></div>';
@@ -194,7 +194,7 @@ function renderMov(m){
 }
 fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   DATA=d;
-  document.getElementById('fecha').textContent='Datos al '+d.as_of+' · actualizado '+d.generated_at.replace('T',' ').slice(0,16);
+  document.getElementById('fecha').textContent='Actualizado '+d.generated_at.replace('T',' ').slice(0,16);
   renderRanking(d.ranking);
   renderMov(d.movimientos);
   if(location.hash==='#movimientos')show('movimientos');
