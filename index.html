@@ -36,7 +36,7 @@
   .pill{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:700}
   .pill.L{background:#e2f2e7;color:var(--pos)} .pill.S{background:#fbe7e4;color:var(--neg)}
   footer{color:var(--mut);font-size:12px;padding:14px 16px}
-  @media(max-width:640px){.hide{display:none} td,th{padding:6px 2px;font-size:11px} th{font-size:10px} main{padding:12px 6px} header{padding:12px 6px 0} .pill{padding:0 4px;font-size:10px} .c .v{font-size:16px}}
+  @media(max-width:640px){.hide{display:none!important} .scroll{overflow-x:hidden} table{table-layout:fixed} td,th{padding:6px 1px;font-size:10.5px;white-space:normal;overflow-wrap:anywhere} th{font-size:9.5px} main{padding:12px 4px} header{padding:12px 4px 0} .pill{padding:0 3px;font-size:9.5px} .c .v{font-size:16px}}
 </style>
 </head>
 <body>
@@ -84,7 +84,7 @@ function renderMov(m){
   let h='<h2 style="margin-top:0">Posiciones abiertas</h2><div class="scroll"><table><tr><th>Ticker</th><th>Instrumento</th><th class="hide">Bróker</th><th>Posición</th><th>Precio</th><th>Total</th><th class="hide">Días</th></tr>';
   for(const o of m.open){
     const short=o[3]<0;
-    h+='<tr><td><b>'+esc(o[1])+'</b></td><td style="text-align:left">'+esc(o[2])+'</td><td class="hide">'+esc(o[0])+'</td>'
+    h+='<tr><td><b>'+esc(o[1])+'</b></td><td style="text-align:left">'+esc(o[2].replace(' · ',' ').replace(/-\d{2}$/,''))+'</td><td class="hide">'+esc(o[0])+'</td>'
       +'<td><span class="pill '+(short?'S':'L')+'">'+(short?'Corto':'Largo')+'</span> '+Math.abs(o[3])+'</td>'
       +'<td>'+fmt(o[4])+'</td><td class="'+cls(o[5])+'">'+fmt(o[5])+'</td><td class="hide">'+o[7]+'</td></tr>';
   }
