@@ -84,7 +84,7 @@ function renderMov(m){
   let h='<h2 style="margin-top:0">Posiciones abiertas</h2><div class="scroll"><table><tr><th>Ticker</th><th>Instrumento</th><th class="hide">Bróker</th><th>Posición</th><th>Precio</th><th>Total</th><th class="hide">Días</th></tr>';
   for(const o of m.open){
     const short=o[3]<0;
-    h+='<tr><td><b>'+esc(o[1])+'</b></td><td style="text-align:left">'+esc(o[2])+'</td><td>'+esc(o[0])+'</td>'
+    h+='<tr><td><b>'+esc(o[1])+'</b></td><td style="text-align:left">'+esc(o[2])+'</td><td class="hide">'+esc(o[0])+'</td>'
       +'<td><span class="pill '+(short?'S':'L')+'">'+(short?'Corto':'Largo')+'</span> '+Math.abs(o[3])+'</td>'
       +'<td>'+fmt(o[4])+'</td><td class="'+cls(o[5])+'">'+fmt(o[5])+'</td><td>'+o[7]+'</td></tr>';
   }
@@ -99,7 +99,7 @@ function renderMov(m){
     let t='<div class="scroll"><table><tr><th>Fecha</th><th>Ticker</th><th>Tipo</th><th class="hide">Instrumento</th><th class="hide">Cant.</th><th>Importe</th><th>Realizado</th></tr>';
     for(const x of rows){
       t+='<tr><td>'+esc(x[0])+'</td><td><b>'+esc(x[4])+'</b></td><td style="text-align:left">'+esc(x[2])+'</td>'
-        +'<td style="text-align:left">'+esc(x[5])+'</td><td class="hide">'+x[6]+'</td>'
+        +'<td class="hide" style="text-align:left">'+esc(x[5])+'</td><td class="hide">'+x[6]+'</td>'
         +'<td class="'+cls(x[8])+'">'+fmt(x[8])+'</td>'
         +'<td class="'+(x[11]==null?'':cls(x[11]))+'">'+(x[11]==null?'—':fmt(x[11]))+'</td></tr>';
     }
