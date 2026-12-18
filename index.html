@@ -51,6 +51,33 @@ footer{color:var(--mut);font-size:12px;padding:14px}
 .poscard .grid .k{color:var(--mut);font-size:14px}
 .poscard .grid .v{font-family:"IBM Plex Mono",monospace;font-size:20px;font-weight:600;margin-top:3px}
 .poscard .grid>div:nth-child(2){text-align:center}.poscard .grid>div:nth-child(3){text-align:right}
+
+.hero{background:#f4f1ea;color:#141310;border-radius:22px;padding:24px 20px;margin-bottom:14px}
+.hero .dot{color:#d9a92c}.hero .lab{color:#55524a;font-size:19px;margin-top:18px}
+.hero .big{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:clamp(38px,11vw,58px);letter-spacing:-.02em;margin:6px 0 16px;white-space:nowrap}
+.hero .tag{display:inline-block;background:#f0cd6b;font-weight:900;padding:8px 14px;border-radius:8px;letter-spacing:.03em}
+.hero .who{color:#55524a;font-size:18px;margin-left:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}
+.panel .ph{color:var(--mut);font-size:18px;margin-bottom:16px}
+.brow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.brow .bn{font-size:24px;font-weight:900}.brow .bv{font-family:"IBM Plex Mono",monospace;font-size:23px;font-weight:600}
+.bpct{color:var(--mut);font-size:17px;margin:5px 0 10px}
+.bar{height:6px;background:#2c2c29;border-radius:3px;margin-bottom:20px}.bar i{display:block;height:100%;background:#f0cd6b;border-radius:3px}
+.trail{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:8px;background:var(--card)}
+.trail .tc{padding:18px;border-bottom:1px solid var(--line)}
+.trail .tc:nth-child(odd){border-right:1px solid var(--line)}
+.trail .tc:last-child{grid-column:1/-1;border-bottom:none}
+.trail .tk{color:var(--mut);font-size:18px}.trail .tv{font-family:"IBM Plex Mono",monospace;font-size:27px;font-weight:600;margin:8px 0}
+.trail .ts{color:var(--mut);font-size:16px}.trail .ts b{font-family:"IBM Plex Mono",monospace;font-weight:600}
+.rankcard{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
+.badge{background:#f0cd6b;color:#141310;font-weight:900;font-size:22px;border-radius:9px;min-width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace}
+.rankcard .mid{flex:1;min-width:0}.rankcard .rt{font-size:25px;font-weight:900}
+.rankcard .rv{font-family:"IBM Plex Mono",monospace;font-size:25px;font-weight:600;text-align:right}
+.rankcard .sub2{display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-size:16px;margin-top:8px;font-family:"IBM Plex Mono",monospace}
+.seg{display:flex;gap:6px;background:#262623;border-radius:14px;padding:5px;margin:14px 0}
+.seg button{flex:1;padding:14px;font-size:18px;font-weight:700;border:none;border-radius:10px;background:transparent;color:var(--mut);cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--ink);color:#111}
+.search{width:100%;padding:16px;font-size:18px}
 </style>
 </head>
 <body>
@@ -81,32 +108,40 @@ function show(t){
   location.hash=t;
 }
 function renderRanking(r){
-  const pct=n=>r.total?(100*n/r.total).toLocaleString('es-ES',{maximumFractionDigits:1})+' %':'—';
-  let h='<div class="cards">'
-    +'<div class="c"><div class="k">Total realizado</div><div class="v '+cls(r.total)+'">'+fmt(r.total)+'</div></div>'
-    +'<div class="c"><div class="k">Interactive Brokers</div><div class="v">'+fmt(r.ib)+'</div><div class="s">'+pct(r.ib)+' del total</div></div>'
-    +'<div class="c"><div class="k">Schwab 131</div><div class="v">'+fmt(r.schwab)+'</div><div class="s">'+pct(r.schwab)+' del total</div></div></div>';
-  h+='<div class="cards">'+r.trailing.map(t=>
-    '<div class="c"><div class="k">Últimos '+t[0]+'</div><div class="v '+cls(t[1])+'">'+fmt(t[1])+'</div><div class="s">'+fmt(t[1]/t[2])+'/día</div></div>').join('')+'</div>';
-  h+='<div class="row"><label>Cuenta <select id="rank-mode">'
-    +'<option value="total">Combinado</option><option value="ib">IB</option><option value="schwab">Schwab</option></select></label>'
-    +'<input id="rank-q" type="search" placeholder="Buscar ticker" value="'+esc(rankQ)+'"></div><div id="rank-table"></div>'
-    +'<p class="note">Beneficio realizado neto de comisiones, Schwab 131 + IB, solo desde 2024. La prima de cada opción realiza al cerrarse; las acciones, al venderse.</p>';
+  const pct=n=>r.total?(100*n/r.total).toLocaleString('es-ES',{maximumFractionDigits:1})+'%':'—';
+  const meses=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const [y,mo,d]=DATA.as_of.split('-');
+  let h='<div class="hero"><div><span class="dot">●</span> Datos hasta '+Number(d)+' '+meses[Number(mo)-1]+' '+y+'</div>'
+    +'<div class="lab">Beneficio realizado neto</div><div class="big">'+fmt(r.total)+'</div>'
+    +'<span class="tag">COMBINADO</span><span class="who">IB + Schwab 131</span></div>';
+  h+='<div class="panel"><div class="ph">Desglose acumulado</div>'
+    +'<div class="brow"><span class="bn">Interactive Brokers</span><span class="bv '+cls(r.ib)+'">'+fmt(r.ib)+'</span></div>'
+    +'<div class="bpct">'+pct(r.ib)+' del total</div><div class="bar"><i style="width:'+(100*r.ib/r.total)+'%"></i></div>'
+    +'<div class="brow"><span class="bn">Schwab 131</span><span class="bv '+cls(r.schwab)+'">'+fmt(r.schwab)+'</span></div>'
+    +'<div class="bpct">'+pct(r.schwab)+' del total</div><div class="bar" style="margin-bottom:0"><i style="width:'+(100*r.schwab/r.total)+'%"></i></div></div>';
+  h+='<div class="trail">'+r.trailing.map(t=>{
+      const label=t[2]>=365?'Último año':'Últimos '+t[0];
+      return '<div class="tc"><div class="tk">'+label+'</div><div class="tv '+cls(t[1])+'">'+fmt(t[1])+'</div>'
+        +'<div class="ts">promedio <b class="'+cls(t[1])+'">'+fmt(t[1]/t[2])+'/día</b></div></div>';
+    }).join('')+'</div>';
+  h+='<h2>Ranking por ticker</h2><div class="mut" style="font-size:18px">Ordenado por beneficio '+(rankMode==='total'?'combinado':rankMode==='ib'?'IB':'Schwab')+'</div>'
+    +'<div class="seg"><button data-m="total" class="'+(rankMode==='total'?'on':'')+'">Combinado</button>'
+    +'<button data-m="ib" class="'+(rankMode==='ib'?'on':'')+'">IB</button>'
+    +'<button data-m="schwab" class="'+(rankMode==='schwab'?'on':'')+'">Schwab</button></div>'
+    +'<input id="rank-q" class="search" type="search" placeholder="Buscar ticker" value="'+esc(rankQ)+'"><div style="height:14px"></div><div id="rank-table"></div>'
+    +'<p class="note">Beneficio realizado neto de comisiones, IB + Schwab 131, solo desde 2024. La prima de cada opción realiza al cerrarse; las acciones, al venderse.</p>';
   document.getElementById('ranking').innerHTML=h;
   const draw=()=>{
     const idx=rankMode==='ib'?3:rankMode==='schwab'?2:1;
-    const rows=r.rows.filter(x=>!rankQ||x[0].includes(rankQ.toUpperCase()))
-      .slice().sort((a,b)=>b[idx]-a[idx]);
-    let t='<table><tr><th>Puesto</th><th>Ticker</th><th>Combinado</th><th>Peso</th><th>IB</th><th>Schwab</th></tr>';
-    rows.forEach((x,i)=>{
-      t+='<tr><td>'+(i+1)+'</td><td><b>'+esc(x[0])+'</b></td>'
-        +'<td class="'+cls(x[1])+'"><b>'+fmt(x[1])+'</b></td><td>'+pct(x[1])+'</td>'
-        +'<td>'+fmt(x[3])+'</td><td>'+fmt(x[2])+'</td></tr>';
-    });
-    document.getElementById('rank-table').innerHTML=t+'</table>';
+    const rows=r.rows.filter(x=>!rankQ||x[0].includes(rankQ.toUpperCase())).slice().sort((a,b)=>b[idx]-a[idx]);
+    document.getElementById('rank-table').innerHTML=rows.map((x,i)=>
+      '<div class="rankcard"><div class="badge">'+(i+1)+'</div><div class="mid">'
+      +'<div class="brow"><span class="rt">'+esc(x[0])+'</span><span class="rv '+cls(x[idx])+'">'+fmt(x[idx])+'</span></div>'
+      +'<div class="sub2"><span>IB '+fmt(x[3])+'</span><span>Schwab '+fmt(x[2])+'</span></div>'
+      +'<div class="sub2"><span>Peso '+pct(x[1])+'</span><span>Combinado '+fmt(x[1])+'</span></div>'
+      +'</div></div>').join('');
   };
-  document.getElementById('rank-mode').value=rankMode;
-  document.getElementById('rank-mode').onchange=e=>{rankMode=e.target.value;draw();};
+  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{rankMode=b.dataset.m;renderRanking(r);});
   document.getElementById('rank-q').oninput=e=>{rankQ=e.target.value;draw();};
   draw();
 }
