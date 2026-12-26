@@ -47,10 +47,10 @@ footer{color:var(--mut);font-size:12px;padding:14px}
 .poscard .inst{font-size:21px;font-weight:700;margin-top:8px}
 .poscard .r2{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--mut);font-size:18px}
 .poscard .qty{font-size:22px;font-weight:900;color:var(--ink);font-family:"IBM Plex Mono",monospace}
-.poscard .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;border-top:1px dashed var(--line);margin-top:14px;padding-top:12px}
+.poscard .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px dashed var(--line);margin-top:14px;padding-top:12px}
 .poscard .grid .k{color:var(--mut);font-size:14px}
 .poscard .grid .v{font-family:"IBM Plex Mono",monospace;font-size:20px;font-weight:600;margin-top:3px}
-.poscard .grid>div:nth-child(2){text-align:center}.poscard .grid>div:nth-child(3){text-align:right}
+.poscard .grid>div:nth-child(2){text-align:right}
 
 .hero{background:#f4f1ea;color:#141310;border-radius:22px;padding:24px 20px;margin-bottom:14px}
 .hero .dot{color:#d9a92c}.hero .lab{color:#55524a;font-size:19px;margin-top:18px}
@@ -180,19 +180,30 @@ function renderMov(m){
   function draw(){
     let b='';
     if(movView==='mov'){
-      const open=m.open.filter(o=>(!fTicker||o[1]===fTicker)&&(!fBroker||o[0]===fBroker))
-        .slice().sort((a,c)=>brokerRank(a[0])-brokerRank(c[0])||String(c[6]).localeCompare(String(a[6]))||a[1].localeCompare(c[1]));
+      const groups={};
+      for(const o of m.open){
+        if((fTicker&&o[1]!==fTicker)||(fBroker&&o[0]!==fBroker))continue;
+        const key=o[0]+'|'+o[1]+'|'+o[2];
+        const g=groups[key]||(groups[key]={broker:o[0],ticker:o[1],inst:o[2],qty:0,total:0,from:o[6],minDays:o[7],maxDays:o[7],lots:0});
+        g.qty+=o[3];g.total+=o[5];g.lots++;
+        if(String(o[6])<String(g.from))g.from=o[6];
+        g.minDays=Math.min(g.minDays,o[7]);g.maxDays=Math.max(g.maxDays,o[7]);
+      }
+      const open=Object.values(groups).filter(g=>g.qty!==0)
+        .sort((a,c)=>(a.broker==='IB'?1:0)-(c.broker==='IB'?1:0)
+          ||(a.inst==='Acciones'?0:1)-(c.inst==='Acciones'?0:1)
+          ||a.ticker.localeCompare(c.ticker)||a.inst.localeCompare(c.inst));
       b+='<h2 style="margin-top:0">Posiciones abiertas</h2><div class="mut">'+open.length+' posiciones</div>';
       b+='<div class="mut">Antigüedad desde la fecha de apertura</div><div style="height:10px"></div>';
-      for(const o of open){
-        const short=o[3]<0, mult=o[2]==='Acciones'?1:100;
-        const even=Math.abs(o[5])/(Math.abs(o[3])*mult);
-        b+='<div class="poscard"><div class="r1"><span class="tick">'+esc(o[1])+'</span><span class="days"><b>'+o[7]+'</b> días</span></div>'
-          +'<div class="inst">'+esc(o[2])+'</div>'
-          +'<div class="r2"><span>'+esc(o[0])+' · desde '+esc(o[6])+'</span><span><span class="pill '+(short?'S':'L')+'">'+(short?'Corto':'Largo')+'</span> <span class="qty">'+Math.abs(o[3])+'</span></span></div>'
-          +'<div class="grid"><div><div class="k">Precio</div><div class="v">'+fmt(o[4])+'</div></div>'
-          +'<div><div class="k">Even</div><div class="v">'+fmt(even)+'</div></div>'
-          +'<div><div class="k">Total</div><div class="v '+cls(o[5])+'">'+(o[5]>=0?'+':'')+fmt(o[5])+'</div></div></div></div>';
+      for(const g of open){
+        const short=g.qty<0, mult=g.inst==='Acciones'?1:100;
+        const even=Math.abs(g.total)/(Math.abs(g.qty)*mult);
+        const days=g.minDays===g.maxDays?String(g.minDays):g.minDays+'–'+g.maxDays;
+        b+='<div class="poscard"><div class="r1"><span class="tick">'+esc(g.ticker)+'</span><span class="days"><b>'+days+'</b> días</span></div>'
+          +'<div class="inst">'+esc(g.inst)+(g.lots>1?' · '+g.lots+' lotes':'')+'</div>'
+          +'<div class="r2"><span>'+esc(g.broker)+' · desde '+esc(g.from)+'</span><span><span class="pill '+(short?'S':'L')+'">'+(short?'Corto':'Largo')+'</span> <span class="qty">'+Math.abs(g.qty)+'</span></span></div>'
+          +'<div class="grid"><div><div class="k">Even</div><div class="v">'+fmt(even)+'</div></div>'
+          +'<div><div class="k">Total</div><div class="v '+cls(g.total)+'">'+(g.total>=0?'+':'')+fmt(g.total)+'</div></div></div></div>';
       }
       const byDay={};
       m.moves.forEach((x,i)=>{if(match(x)){(byDay[x[0]]=byDay[x[0]]||[]).push([x,i]);}});
